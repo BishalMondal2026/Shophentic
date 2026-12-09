@@ -1,0 +1,4 @@
+Set Database Pass bBishal@123
+for login to Admin panel-
+Admin-bishal
+pass- bishal@123

@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# Sitemap (dynamic)
+Sitemap: https://shophentic.bishalmondal.online/backend/sitemap.php
+
+# Crawl-delay
+Crawl-delay: 1
+
+# Disallow admin areas
+Disallow: /admin
+Disallow: /backend/
+Disallow: /admin_dashboard.php
+Disallow: /super_admin.php

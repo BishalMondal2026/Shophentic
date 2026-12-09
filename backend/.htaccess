@@ -1,0 +1,44 @@
+# .htaccess for backend security
+
+# Disable directory listing
+Options -Indexes
+
+# Protect sensitive files
+<Files "config.php">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files ".htaccess">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "db.php">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Allow only PHP execution
+<Files "*.php">
+    Order allow,deny
+    Allow from all
+</Files>
+
+# Block access to all other files
+<FilesMatch "^(?!.*\.php$).*$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Set environment variables for database
+SetEnv DB_HOST srv2196.hstgr.io
+SetEnv DB_NAME u428963794_shophentic
+SetEnv DB_USER u428963794_shophentic
+SetEnv DB_PASS bBishal@123
+
+# Security headers
+Header always set X-Content-Type-Options nosniff
+Header always set X-Frame-Options DENY
+Header always set X-XSS-Protection "1; mode=block"
+Header always set Referrer-Policy "strict-origin-when-cross-origin" 
